@@ -1,9 +1,32 @@
-import { translateText, translateStream } from "./src/chat.js";
+import readline from "readline";
+import { askQuestion } from "./src/chat.js";
 
-// Simple one-shot call
-const result = await translateText("italian", "hi, how are you?");
-console.log("\nFinal:", result);
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  prompt: "You > ",
+});
 
-// Streaming version
-console.log("\nStreaming:");
-await translateStream("spanish", "good morning, my friend!");
+console.log("🤖 LangChain Q&A Chatbot");
+console.log("Type 'exit' to quit.\n");
+
+rl.prompt();
+
+rl.on("line", async (line) => {
+  const input = line.trim();
+
+  if (input.toLowerCase() === "exit") {
+    console.log("👋 Goodbye!");
+    rl.close();
+    return;
+  }
+
+  try {
+    const response = await askQuestion(input);
+    console.log(`Bot > ${response}`);
+  } catch (err) {
+    console.error("❌ Error:", err.message);
+  }
+
+  rl.prompt();
+});

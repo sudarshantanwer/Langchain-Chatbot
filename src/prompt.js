@@ -1,6 +1,6 @@
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 
-const systemTemplate = "Translate the following from English into {language}";
+const systemTemplate = "You are a helpful AI assistant. Answer questions clearly and concisely.";
 
 export const promptTemplate = ChatPromptTemplate.fromMessages([
   ["system", systemTemplate],
